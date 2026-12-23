@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #211b17;
+    background: #f5f0e8;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 82px;
+    padding: 0 52px;
+    background-color: #fffdf9;
+}
+
+.logo {
+    display: inline-block;
+    color: #fff;
+    background: #39291f;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 11px 19px;
+    border-radius: 30px;
+    transform: rotate(-2deg);
+}
+
+nav a {
+    color: #30251e;
+    text-decoration: none;
+    margin-left: 34px;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: #a66c43;
+    border-bottom: 1px solid #a66c43;
+    padding-bottom: 5px;
+}
+
+main {
+    position: relative; /* родитель для текста и небольшой подписи */
+    min-height: 570px;
+    width: 100%;
+    background-image: linear-gradient(90deg, rgba(20, 15, 11, 0.66), rgba(20, 15, 11, 0.05)), url("images/main.jpg");
+    background-size: cover;
+    background-position: center 54%;
+    background-repeat: no-repeat;
+}
+
+.main {
+    position: absolute; /* ставим текст поверх фоновой картинки */
+    top: 43%;
+    left: 7%;
+    transform: translateY(-50%);
+    width: 510px;
+    max-width: 82%;
+    color: #fffaf2;
+}
+
+.small-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    color: #ead7c2;
+}
+
+.prev {
+    font-size: 54px;
+    line-height: 1.08;
+    margin-bottom: 22px;
+    max-width: 500px;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.55;
+    max-width: 410px;
+    color: #f5eee6;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 12px 23px;
+    border: 1px solid #fffaf2;
+    border-radius: 25px;
+    text-decoration: none;
+    color: #30231b;
+    background: #fffaf2;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    color: #fff;
+    background: #68452f;
+    border-color: #68452f;
+    transform: translateY(-3px);
+}
+
+.note {
+    position: absolute; /* подпись находится внутри main */
+    right: 6%;
+    bottom: 28px;
+    color: #fff;
+    font-size: 14px;
+    transform: rotate(3deg);
+    background: rgba(43, 30, 21, 0.45);
+    padding: 9px 14px;
+    border-radius: 3px;
+}
+
+/* Здесь flex ставит текстовые блоки рядом */
+.below {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 65px 8%;
+    background: #f5f0e8;
+}
+
+.section-label {
+    color: #a16e4b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.below h2, .coffee h2 {
+    font-size: 32px;
+    font-weight: 500;
+}
+
+.below > p {
+    max-width: 440px;
+    line-height: 1.7;
+    color: #65584f;
+    transform: rotate(-1deg);
+}
+
+.coffee {
+    padding: 45px 8% 60px;
+    background: #e9dfd2;
+}
+
+.coffee h2 {
+    margin-bottom: 22px;
+}
+
+/* Три карточки меню расположены сеткой */
+.coffee-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.coffee-item {
+    padding: 22px;
+    background: #fffaf2;
+    border: 1px solid #d6c6b5;
+    min-height: 145px;
+}
+
+.coffee-item h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.coffee-item p {
+    color: #65584f;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 17px;
+}
+
+.coffee-item span {
+    color: #8b5c3d;
+    font-size: 14px;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 8%;
+    background: #30231b;
+    color: #f5eee6;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 20px;
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 17px;
+        font-size: 12px;
+    }
+
+    main {
+        min-height: 590px;
+        background-position: 58% center;
+    }
+
+    .main {
+        left: 7%;
+        top: 44%;
+        max-width: 86%;
+    }
+
+    .prev {
+        font-size: 40px;
+    }
+
+    .below {
+        display: block;
+        padding: 45px 7%;
+    }
+
+    .below > p {
+        margin-top: 22px;
+    }
+
+    .coffee-list {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
